@@ -94,15 +94,15 @@ export async function getPinnedGitHubProjects(): Promise<GitHubPinnedProject[]> 
   const username = process.env.GITHUB_USERNAME || 'aman124598';
   const token = process.env.GITHUB_TOKEN;
 
-  if (!username || !token) {
+  if (!username) {
     return [];
   }
 
-  try {
+  const fetchPinnedRepositories = async (authToken?: string) => {
     const response = await fetch('https://api.github.com/graphql', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${token}`,
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
         'Content-Type': 'application/json',
         'User-Agent': 'Portfolioo',
       },
@@ -118,6 +118,10 @@ export async function getPinnedGitHubProjects(): Promise<GitHubPinnedProject[]> 
     }
 
     const payload = await response.json();
+    if (payload.errors?.length) {
+      throw new Error(JSON.stringify(payload.errors));
+    }
+
     const repositories: GraphQLRepository[] = payload?.data?.user?.pinnedItems?.nodes ?? [];
 
     return repositories
@@ -136,8 +140,30 @@ export async function getPinnedGitHubProjects(): Promise<GitHubPinnedProject[]> 
           featured: true,
         };
       });
+  };
+
+  try {
+    const projects = await fetchPinnedRepositories(token || undefined);
+    if (projects.length > 0) {
+      return projects;
+    }
+
+    if (token) {
+      return await fetchPinnedRepositories();
+    }
+
+    return [];
   } catch (error) {
     console.error('Failed to fetch pinned GitHub projects:', error);
+
+    if (token) {
+      try {
+        return await fetchPinnedRepositories();
+      } catch (fallbackError) {
+        console.error('Public GitHub fallback failed:', fallbackError);
+      }
+    }
+
     return [];
   }
 }
