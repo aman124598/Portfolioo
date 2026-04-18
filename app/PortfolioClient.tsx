@@ -69,6 +69,7 @@ interface ProjectProps {
   github: string;
   live: string;
   featured: boolean;
+  source: "GitHub" | "Admin";
 }
 
 interface Experience {
@@ -377,137 +378,153 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-4">Featured Projects</h2>
+              <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-4">Projects</h2>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Real-world applications showcasing my technical skills and problem-solving approach
+                A mix of pinned GitHub repositories and projects added from the admin panel
               </p>
             </motion.div>
 
             {/* Carousel Container */}
             <div className="relative max-w-4xl mx-auto">
-              {/* Main Carousel */}
-              <div className="relative overflow-hidden rounded-2xl">
-                <AnimatePresence mode="wait">
-                  {projects.length > 0 && (
-                    <motion.div
-                      key={currentProjectIndex}
-                      initial={{ opacity: 0, x: 100 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -100 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <Card className="overflow-hidden border-2 border-gray-200 dark:border-gray-700">
-                        <div className="grid md:grid-cols-5 gap-0">
-                          {/* Image Section - 2/5 width */}
-                          <div className="relative h-64 md:h-96 md:col-span-2 overflow-hidden bg-gray-100 dark:bg-gray-800">
-                            <img
-                              src={projects[currentProjectIndex].image}
-                              alt={projects[currentProjectIndex].title}
-                              className="w-full h-full object-cover"
-                            />
-                            {projects[currentProjectIndex].featured && (
-                              <Badge className="absolute top-3 right-3 bg-blue-600 text-white text-xs">Featured</Badge>
-                            )}
-                          </div>
-                          
-                          {/* Content Section - 3/5 width */}
-                          <CardContent className="p-6 md:col-span-3 flex flex-col justify-between h-64 md:h-96">
-                            <div className="overflow-y-auto">
-                              <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white line-clamp-2">
-                                {projects[currentProjectIndex].title}
-                              </h3>
-                              
-                              <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed line-clamp-4">
-                                {projects[currentProjectIndex].description}
-                              </p>
-                              
-                              <div className="flex flex-wrap gap-2 mb-4">
-                                {projects[currentProjectIndex].tech.map((tech, i) => (
-                                  <Badge
-                                    key={i}
-                                    variant="secondary"
-                                    className="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
-                                  >
-                                    {tech}
-                                  </Badge>
-                                ))}
+              {projects.length === 0 ? (
+                <Card className="border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-900/60">
+                  <CardContent className="p-10 text-center space-y-4">
+                    <h3 className="text-2xl font-semibold text-gray-900 dark:text-white">No projects found</h3>
+                    <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+                      Add pinned repositories in GitHub or create projects from the admin panel, and set `GITHUB_USERNAME` and `GITHUB_TOKEN` if you want the GitHub projects to appear here.
+                    </p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <>
+                  {/* Main Carousel */}
+                  <div className="relative overflow-hidden rounded-2xl">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={currentProjectIndex}
+                        initial={{ opacity: 0, x: 100 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -100 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <Card className="overflow-hidden border-2 border-gray-200 dark:border-gray-700">
+                          <div className="grid md:grid-cols-5 gap-0">
+                            {/* Image Section - 2/5 width */}
+                            <div className="relative h-64 md:h-96 md:col-span-2 overflow-hidden bg-gray-100 dark:bg-gray-800">
+                              <img
+                                src={projects[currentProjectIndex].image}
+                                alt={projects[currentProjectIndex].title}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute top-3 right-3 flex flex-col gap-2 items-end">
+                                <Badge className="bg-slate-900/90 text-white text-xs">
+                                  {projects[currentProjectIndex].source}
+                                </Badge>
+                                {projects[currentProjectIndex].featured && (
+                                  <Badge className="bg-blue-600 text-white text-xs">Featured</Badge>
+                                )}
                               </div>
                             </div>
                             
-                            <div className="flex gap-3 pt-3 mt-auto border-t border-gray-200 dark:border-gray-700">
-                              {projects[currentProjectIndex].github && projects[currentProjectIndex].github !== "#" && (
-                                <a
-                                  href={projects[currentProjectIndex].github}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center gap-2 px-3 py-2 text-sm bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors"
-                                >
-                                  <Github className="h-4 w-4" />
-                                  <span>Code</span>
-                                </a>
-                              )}
-                              {projects[currentProjectIndex].live && projects[currentProjectIndex].live !== "#" && (
-                                <a
-                                  href={projects[currentProjectIndex].live}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center gap-2 px-3 py-2 text-sm border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                                >
-                                  <Globe className="h-4 w-4" />
-                                  <span>Demo</span>
-                                </a>
-                              )}
-                            </div>
-                          </CardContent>
-                        </div>
-                      </Card>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                            {/* Content Section - 3/5 width */}
+                            <CardContent className="p-6 md:col-span-3 flex flex-col justify-between h-64 md:h-96">
+                              <div className="overflow-y-auto">
+                                <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white line-clamp-2">
+                                  {projects[currentProjectIndex].title}
+                                </h3>
+                                
+                                <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed line-clamp-4">
+                                  {projects[currentProjectIndex].description}
+                                </p>
+                                
+                                <div className="flex flex-wrap gap-2 mb-4">
+                                  {projects[currentProjectIndex].tech.map((tech, i) => (
+                                    <Badge
+                                      key={i}
+                                      variant="secondary"
+                                      className="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
+                                    >
+                                      {tech}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+                              
+                              <div className="flex gap-3 pt-3 mt-auto border-t border-gray-200 dark:border-gray-700">
+                                {projects[currentProjectIndex].github && projects[currentProjectIndex].github !== "#" && (
+                                  <a
+                                    href={projects[currentProjectIndex].github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 px-3 py-2 text-sm bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors"
+                                  >
+                                    <Github className="h-4 w-4" />
+                                    <span>Code</span>
+                                  </a>
+                                )}
+                                {projects[currentProjectIndex].live && projects[currentProjectIndex].live !== "#" && (
+                                  <a
+                                    href={projects[currentProjectIndex].live}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 px-3 py-2 text-sm border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                                  >
+                                    <Globe className="h-4 w-4" />
+                                    <span>Demo</span>
+                                  </a>
+                                )}
+                              </div>
+                            </CardContent>
+                          </div>
+                        </Card>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
 
-              {/* Navigation Arrows */}
-              <button
-                onClick={prevProject}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-14 bg-white dark:bg-gray-800 p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 border-2 border-gray-200 dark:border-gray-700 z-10"
-                aria-label="Previous project"
-              >
-                <ChevronLeft className="h-5 w-5 text-gray-900 dark:text-white" />
-              </button>
-              
-              <button
-                onClick={nextProject}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-14 bg-white dark:bg-gray-800 p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 border-2 border-gray-200 dark:border-gray-700 z-10"
-                aria-label="Next project"
-              >
-                <ChevronRight className="h-5 w-5 text-gray-900 dark:text-white" />
-              </button>
-
-              {/* Dots Indicator */}
-              <div className="flex justify-center gap-2 mt-6">
-                {projects.map((_, index) => (
+                  {/* Navigation Arrows */}
                   <button
-                    key={index}
-                    onClick={() => goToProject(index)}
-                    className={`h-2 rounded-full transition-all ${
-                      index === currentProjectIndex
-                        ? "w-8 bg-blue-600"
-                        : "w-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"
-                    }`}
-                    aria-label={`Go to project ${index + 1}`}
-                  />
-                ))}
-              </div>
+                    onClick={prevProject}
+                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-14 bg-white dark:bg-gray-800 p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 border-2 border-gray-200 dark:border-gray-700 z-10"
+                    aria-label="Previous project"
+                  >
+                    <ChevronLeft className="h-5 w-5 text-gray-900 dark:text-white" />
+                  </button>
+                  
+                  <button
+                    onClick={nextProject}
+                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-14 bg-white dark:bg-gray-800 p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 border-2 border-gray-200 dark:border-gray-700 z-10"
+                    aria-label="Next project"
+                  >
+                    <ChevronRight className="h-5 w-5 text-gray-900 dark:text-white" />
+                  </button>
 
-              {/* Auto-play indicator */}
-              <div className="text-center mt-3">
-                <button
-                  onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-                  className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-                >
-                  {isAutoPlaying ? "⏸ Pause" : "▶ Play"}
-                </button>
-              </div>
+                  {/* Dots Indicator */}
+                  <div className="flex justify-center gap-2 mt-6">
+                    {projects.map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => goToProject(index)}
+                        className={`h-2 rounded-full transition-all ${
+                          index === currentProjectIndex
+                            ? "w-8 bg-blue-600"
+                            : "w-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"
+                        }`}
+                        aria-label={`Go to project ${index + 1}`}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Auto-play indicator */}
+                  <div className="text-center mt-3">
+                    <button
+                      onClick={() => setIsAutoPlaying(!isAutoPlaying)}
+                      className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                    >
+                      {isAutoPlaying ? "⏸ Pause" : "▶ Play"}
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -566,7 +583,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                               <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
                                 <h3 className="font-semibold text-xl text-gray-900 dark:text-white">{experience.title}</h3>
                                 <Badge variant={experience.current ? "default" : "secondary"} className="w-fit mt-2 md:mt-0">
-                                  {formatDate(experience.startDate)} – {experience.current ? "Present" : formatDate(experience.endDate)}
+                                  {formatDate(experience.startDate)} – {experience.endDate ? formatDate(experience.endDate) : "Present"}
                                 </Badge>
                               </div>
                               <p className="text-blue-600 dark:text-blue-400 font-medium mb-1">

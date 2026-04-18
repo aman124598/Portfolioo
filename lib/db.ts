@@ -225,16 +225,28 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
 }
 
 // Experiences CRUD
+function mapExperienceRow(row: any): Experience {
+  return {
+    id: row.id,
+    title: row.title,
+    company: row.company,
+    location: row.location,
+    startDate: row.startdate || row.startDate || '',
+    endDate: row.enddate || row.endDate || '',
+    current: Boolean(row.current),
+    description: row.description,
+    responsibilities: Array.isArray(row.responsibilities) ? row.responsibilities : [],
+    createdAt: row.createdat?.toISOString?.() || row.createdAt || new Date().toISOString(),
+    updatedAt: row.updatedat?.toISOString?.() || row.updatedAt || new Date().toISOString(),
+  };
+}
+
 export async function getExperiences(): Promise<Experience[]> {
   const { rows } = await sql`
     SELECT * FROM experiences 
     ORDER BY current DESC, startDate DESC
   `;
-  return rows.map(row => ({
-    ...row,
-    createdAt: row.createdat?.toISOString() || new Date().toISOString(),
-    updatedAt: row.updatedat?.toISOString() || new Date().toISOString(),
-  })) as Experience[];
+  return rows.map(mapExperienceRow);
 }
 
 export async function createExperience(data: Omit<Experience, 'id' | 'createdAt' | 'updatedAt'>): Promise<Experience> {
@@ -268,11 +280,7 @@ export async function updateExperience(id: string, data: Partial<Omit<Experience
     RETURNING *
   `;
   
-  return rows[0] ? {
-    ...rows[0],
-    createdAt: rows[0].createdat?.toISOString() || new Date().toISOString(),
-    updatedAt: now,
-  } as Experience : null;
+  return rows[0] ? mapExperienceRow(rows[0]) : null;
 }
 
 export async function deleteExperience(id: string): Promise<boolean> {

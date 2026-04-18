@@ -54,6 +54,7 @@ export default function ExperiencesPage() {
 
     const experienceData = {
       ...formData,
+      current: formData.endDate ? false : formData.current,
       responsibilities: formData.responsibilities.split('\n').filter(r => r.trim()),
       ...(editingId && { id: editingId }),
     }
@@ -285,7 +286,7 @@ export default function ExperiencesPage() {
                           {experience.location}
                         </p>
                         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                          {formatDate(experience.startDate)} - {experience.current ? "Present" : formatDate(experience.endDate)}
+                          {formatDate(experience.startDate)} - {experience.endDate ? formatDate(experience.endDate) : "Present"}
                         </p>
                       </div>
                       <div className="flex gap-2">

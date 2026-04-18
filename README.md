@@ -48,7 +48,7 @@ npm run dev
 - 📱 Responsive design
 - 🌓 Dark/Light mode
 - 📝 Dynamic blog from admin panel
-- 💼 Dynamic projects from admin panel
+- 💼 Projects pulled from GitHub pinned repositories
 
 ### Admin Panel
 - 🔐 Secure authentication
@@ -79,7 +79,7 @@ npm run dev
 
 3. **Main Portfolio**: Reads data from `/data` folder
    - Display published blogs
-   - Show featured projects
+   - Show pinned GitHub projects
    - Dynamic content updates
 
 ## 🔗 Integration
@@ -109,6 +109,11 @@ See [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md) for detailed steps.
 
 ### Deploy Main Portfolio (Vercel/Netlify/Render)
 Deploy as a standard Next.js application.
+
+Add these environment variables for the projects section:
+
+- `GITHUB_USERNAME` - your GitHub username, defaults to `aman124598`
+- `GITHUB_TOKEN` - GitHub personal access token with GraphQL access
 
 ## 🔐 Security
 
