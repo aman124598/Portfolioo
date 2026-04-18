@@ -34,7 +34,7 @@ export default async function AmanPortfolio() {
   }));
 
   const projects = [...transformedGitHubProjects, ...transformedAdminProjects];
-  
+
   // Static fallback experience (in case admin has no experiences)
   const staticExperience = {
     title: "Cybersecurity Intern",
@@ -50,7 +50,7 @@ export default async function AmanPortfolio() {
       "Gained hands-on experience with penetration testing frameworks and security protocols"
     ]
   };
-  
+
   // Use admin experiences if available, otherwise use static
   const experiences = adminExperiences.length > 0 ? adminExperiences : [staticExperience];
 

@@ -114,18 +114,18 @@ export async function getProjects(): Promise<Project[]> {
 export async function createProject(data: Omit<Project, 'id' | 'createdAt' | 'updatedAt'>): Promise<Project> {
   const id = Date.now().toString();
   const now = new Date().toISOString();
-  
+
   await sql`
     INSERT INTO projects (id, title, description, technologies, imageUrl, liveUrl, githubUrl, featured, createdAt, updatedAt)
     VALUES (${id}, ${data.title}, ${data.description}, ${data.technologies}, ${data.imageUrl || null}, ${data.liveUrl || null}, ${data.githubUrl || null}, ${data.featured}, ${now}, ${now})
   `;
-  
+
   return { ...data, id, createdAt: now, updatedAt: now };
 }
 
 export async function updateProject(id: string, data: Partial<Omit<Project, 'id' | 'createdAt'>>): Promise<Project | null> {
   const now = new Date().toISOString();
-  
+
   const { rows } = await sql`
     UPDATE projects 
     SET 
@@ -140,7 +140,7 @@ export async function updateProject(id: string, data: Partial<Omit<Project, 'id'
     WHERE id = ${id}
     RETURNING *
   `;
-  
+
   return rows[0] ? {
     ...rows[0],
     createdAt: rows[0].createdat?.toISOString() || new Date().toISOString(),
@@ -166,18 +166,18 @@ export async function getBlogs(): Promise<Blog[]> {
 export async function createBlog(data: Omit<Blog, 'id' | 'createdAt' | 'updatedAt'>): Promise<Blog> {
   const id = Date.now().toString();
   const now = new Date().toISOString();
-  
+
   await sql`
     INSERT INTO blogs (id, title, slug, excerpt, content, author, tags, coverImage, published, createdAt, updatedAt)
     VALUES (${id}, ${data.title}, ${data.slug}, ${data.excerpt}, ${data.content}, ${data.author}, ${data.tags}, ${data.coverImage || null}, ${data.published}, ${now}, ${now})
   `;
-  
+
   return { ...data, id, createdAt: now, updatedAt: now };
 }
 
 export async function updateBlog(id: string, data: Partial<Omit<Blog, 'id' | 'createdAt'>>): Promise<Blog | null> {
   const now = new Date().toISOString();
-  
+
   const { rows } = await sql`
     UPDATE blogs 
     SET 
@@ -193,7 +193,7 @@ export async function updateBlog(id: string, data: Partial<Omit<Blog, 'id' | 'cr
     WHERE id = ${id}
     RETURNING *
   `;
-  
+
   return rows[0] ? {
     ...rows[0],
     createdAt: rows[0].createdat?.toISOString() || new Date().toISOString(),
@@ -252,18 +252,18 @@ export async function getExperiences(): Promise<Experience[]> {
 export async function createExperience(data: Omit<Experience, 'id' | 'createdAt' | 'updatedAt'>): Promise<Experience> {
   const id = Date.now().toString();
   const now = new Date().toISOString();
-  
+
   await sql`
     INSERT INTO experiences (id, title, company, location, startDate, endDate, current, description, responsibilities, createdAt, updatedAt)
     VALUES (${id}, ${data.title}, ${data.company}, ${data.location}, ${data.startDate}, ${data.endDate || null}, ${data.current}, ${data.description}, ${data.responsibilities}, ${now}, ${now})
   `;
-  
+
   return { ...data, id, createdAt: now, updatedAt: now };
 }
 
 export async function updateExperience(id: string, data: Partial<Omit<Experience, 'id' | 'createdAt'>>): Promise<Experience | null> {
   const now = new Date().toISOString();
-  
+
   const { rows } = await sql`
     UPDATE experiences 
     SET 
@@ -279,7 +279,7 @@ export async function updateExperience(id: string, data: Partial<Omit<Experience
     WHERE id = ${id}
     RETURNING *
   `;
-  
+
   return rows[0] ? mapExperienceRow(rows[0]) : null;
 }
 

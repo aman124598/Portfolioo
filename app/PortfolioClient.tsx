@@ -155,9 +155,9 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
       <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white dark:bg-black">
         {/* Subtle grid background */}
         <div className="absolute inset-0 w-full h-full bg-white dark:bg-black bg-grid-black/[0.05] dark:bg-grid-white/[0.05]">
-            <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+          <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         </div>
-        
+
         {/* 3D Particle Network Background */}
         <div className="absolute inset-0 w-full h-full">
           <ParticleNetwork
@@ -168,7 +168,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
             connectionDistance={150}
           />
         </div>
-        
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h1
             initial={{
@@ -190,26 +190,26 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
               Full Stack Developer & Cybersecurity Enthusiast
             </span>
           </motion.h1>
-          
+
           <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center mt-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center mt-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+          >
+            <MovingButton
+              borderRadius="1.75rem"
+              className="bg-white dark:bg-slate-900 text-black dark:text-white border-neutral-200 dark:border-slate-800"
+              onClick={() => window.open("/resume.pdf", "_blank")}
             >
-              <MovingButton
-                borderRadius="1.75rem"
-                className="bg-white dark:bg-slate-900 text-black dark:text-white border-neutral-200 dark:border-slate-800"
-                onClick={() => window.open("/resume.pdf", "_blank")}
-              >
-                <Download className="mr-2 h-5 w-5" />
-                Resume
-              </MovingButton>
-              <Button size="lg" variant="outline" onClick={() => scrollToSection("contact")} className="h-16 w-40 rounded-[1.75rem]">
-                <Mail className="mr-2 h-5 w-5" />
-                Contact Me
-              </Button>
-            </motion.div>
+              <Download className="mr-2 h-5 w-5" />
+              Resume
+            </MovingButton>
+            <Button size="lg" variant="outline" onClick={() => scrollToSection("contact")} className="h-16 w-40 rounded-[1.75rem]">
+              <Mail className="mr-2 h-5 w-5" />
+              Contact Me
+            </Button>
+          </motion.div>
         </div>
       </section>
 
@@ -294,7 +294,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
         <section id="skills" className="relative py-20 bg-gray-50 dark:bg-gray-800 overflow-hidden">
           {/* 3D Floating Skills Background */}
           <div className="absolute inset-0 opacity-30">
-            <FloatingSkills 
+            <FloatingSkills
               skills={[
                 ...skillCategories.Programming,
                 ...skillCategories["Frameworks & Tools"],
@@ -302,7 +302,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
               ]}
             />
           </div>
-          
+
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -343,8 +343,8 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                             key={skill}
                             initial={{ opacity: 0, scale: 0 }}
                             whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ 
-                              duration: 0.3, 
+                            transition={{
+                              duration: 0.3,
                               delay: index * 0.1 + skillIndex * 0.05,
                               type: "spring",
                               stiffness: 200
@@ -425,18 +425,18 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                                 )}
                               </div>
                             </div>
-                            
+
                             {/* Content Section - 3/5 width */}
                             <CardContent className="p-6 md:col-span-3 flex flex-col justify-between h-64 md:h-96">
                               <div className="overflow-y-auto">
                                 <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white line-clamp-2">
                                   {projects[currentProjectIndex].title}
                                 </h3>
-                                
+
                                 <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed line-clamp-4">
                                   {projects[currentProjectIndex].description}
                                 </p>
-                                
+
                                 <div className="flex flex-wrap gap-2 mb-4">
                                   {projects[currentProjectIndex].tech.map((tech, i) => (
                                     <Badge
@@ -449,7 +449,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                                   ))}
                                 </div>
                               </div>
-                              
+
                               <div className="flex gap-3 pt-3 mt-auto border-t border-gray-200 dark:border-gray-700">
                                 {projects[currentProjectIndex].github && projects[currentProjectIndex].github !== "#" && (
                                   <a
@@ -489,7 +489,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                   >
                     <ChevronLeft className="h-5 w-5 text-gray-900 dark:text-white" />
                   </button>
-                  
+
                   <button
                     onClick={nextProject}
                     className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-14 bg-white dark:bg-gray-800 p-2.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 border-2 border-gray-200 dark:border-gray-700 z-10"
@@ -504,11 +504,10 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                       <button
                         key={index}
                         onClick={() => goToProject(index)}
-                        className={`h-2 rounded-full transition-all ${
-                          index === currentProjectIndex
+                        className={`h-2 rounded-full transition-all ${index === currentProjectIndex
                             ? "w-8 bg-blue-600"
                             : "w-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"
-                        }`}
+                          }`}
                         aria-label={`Go to project ${index + 1}`}
                       />
                     ))}
@@ -535,7 +534,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
           <div className="absolute inset-0 opacity-20">
             <AnimatedTimeline itemCount={experiences.length} />
           </div>
-          
+
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -557,7 +556,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                   const date = new Date(dateString)
                   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
                 }
-                
+
                 return (
                   <motion.div
                     key={index}
@@ -570,7 +569,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                       <Card className="overflow-hidden backdrop-blur-sm bg-white/90 dark:bg-gray-900/90 border-gray-200/50 dark:border-gray-700/50 shadow-lg hover:shadow-xl transition-all duration-300">
                         <CardContent className="p-8">
                           <div className="flex items-start gap-4">
-                            <motion.div 
+                            <motion.div
                               className="flex-shrink-0"
                               whileHover={{ scale: 1.1, rotate: 5 }}
                               transition={{ type: "spring", stiffness: 300 }}
@@ -599,8 +598,8 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                               )}
                               <div className="space-y-2 text-gray-600 dark:text-gray-300">
                                 {experience.responsibilities.map((resp, idx) => (
-                                  <motion.p 
-                                    key={idx} 
+                                  <motion.p
+                                    key={idx}
                                     className="flex items-start gap-2"
                                     initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
@@ -639,7 +638,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
               </p>
               <Link href="/blog">
                 <Button size="lg" className="rounded-full">
-                    Read My Blog
+                  Read My Blog
                 </Button>
               </Link>
             </motion.div>
@@ -652,7 +651,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
           <div className="absolute inset-0 opacity-40">
             <FloatingIcons />
           </div>
-          
+
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -715,7 +714,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                         <p className="text-sm text-gray-600 dark:text-gray-300">Connect professionally</p>
                       </div>
                     </motion.a>
-                    
+
                     <motion.a
                       href="https://github.com/aman124598"
                       target="_blank"
@@ -735,7 +734,7 @@ export default function PortfolioClient({ projects, experiences }: { projects: P
                   </div>
                 </div>
 
-                <motion.div 
+                <motion.div
                   className="bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10 p-6 rounded-2xl backdrop-blur-sm border border-blue-200/30 dark:border-blue-700/30"
                   whileHover={{ scale: 1.02 }}
                 >
