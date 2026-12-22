@@ -40,7 +40,7 @@ export default function DeleteButton({ id, type, itemName }: DeleteButtonProps) 
     <button
       onClick={handleDelete}
       disabled={deleting}
-      className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-sm disabled:opacity-50"
+      className="remove"
     >
       {deleting ? 'Deleting...' : 'Delete'}
     </button>

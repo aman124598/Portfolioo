@@ -8,6 +8,7 @@ export interface Project {
   imageUrl?: string;
   liveUrl?: string;
   githubUrl?: string;
+  releaseUrl?: string;
   featured: boolean;
   createdAt: string;
   updatedAt: string;
@@ -60,6 +61,8 @@ export async function initDB() {
       )
     `;
 
+    await sql`ALTER TABLE projects ADD COLUMN IF NOT EXISTS releaseUrl TEXT`;
+
     // Create blogs table
     await sql`
       CREATE TABLE IF NOT EXISTS blogs (
@@ -103,7 +106,7 @@ export async function initDB() {
 
 // Projects CRUD
 export async function getProjects(): Promise<Project[]> {
-  const { rows } = await sql`SELECT * FROM projects ORDER BY createdAt DESC`;
+  const { rows } = await sql`SELECT *, imageurl AS "imageUrl", githuburl AS "githubUrl", liveurl AS "liveUrl", releaseurl AS "releaseUrl" FROM projects ORDER BY featured DESC, createdAt DESC, id`;
   return rows.map(row => ({
     ...row,
     createdAt: row.createdat?.toISOString() || new Date().toISOString(),
@@ -116,8 +119,8 @@ export async function createProject(data: Omit<Project, 'id' | 'createdAt' | 'up
   const now = new Date().toISOString();
 
   await sql`
-    INSERT INTO projects (id, title, description, technologies, imageUrl, liveUrl, githubUrl, featured, createdAt, updatedAt)
-    VALUES (${id}, ${data.title}, ${data.description}, ${data.technologies}, ${data.imageUrl || null}, ${data.liveUrl || null}, ${data.githubUrl || null}, ${data.featured}, ${now}, ${now})
+    INSERT INTO projects (id, title, description, technologies, imageUrl, liveUrl, githubUrl, releaseUrl, featured, createdAt, updatedAt)
+    VALUES (${id}, ${data.title}, ${data.description}, ARRAY(SELECT json_array_elements_text(${JSON.stringify(data.technologies ?? [])}::json)), ${data.imageUrl || null}, ${data.liveUrl || null}, ${data.githubUrl || null}, ${data.releaseUrl || null}, ${data.featured}, ${now}, ${now})
   `;
 
   return { ...data, id, createdAt: now, updatedAt: now };
@@ -131,14 +134,15 @@ export async function updateProject(id: string, data: Partial<Omit<Project, 'id'
     SET 
       title = COALESCE(${data.title || null}, title),
       description = COALESCE(${data.description || null}, description),
-      technologies = COALESCE(${data.technologies || null}, technologies),
-      imageUrl = COALESCE(${data.imageUrl || null}, imageUrl),
-      liveUrl = COALESCE(${data.liveUrl || null}, liveUrl),
-      githubUrl = COALESCE(${data.githubUrl || null}, githubUrl),
+      technologies = CASE WHEN ${data.technologies != null} THEN ARRAY(SELECT json_array_elements_text(${JSON.stringify(data.technologies ?? [])}::json)) ELSE technologies END,
+      imageUrl = COALESCE(${data.imageUrl ?? null}, imageUrl),
+      liveUrl = COALESCE(${data.liveUrl ?? null}, liveUrl),
+      githubUrl = COALESCE(${data.githubUrl ?? null}, githubUrl),
+      releaseUrl = COALESCE(${data.releaseUrl ?? null}, releaseUrl),
       featured = COALESCE(${data.featured !== undefined ? data.featured : null}, featured),
       updatedAt = ${now}
     WHERE id = ${id}
-    RETURNING *
+    RETURNING *, imageurl AS "imageUrl", githuburl AS "githubUrl", liveurl AS "liveUrl", releaseurl AS "releaseUrl"
   `;
 
   return rows[0] ? {
@@ -155,7 +159,7 @@ export async function deleteProject(id: string): Promise<boolean> {
 
 // Blogs CRUD
 export async function getBlogs(): Promise<Blog[]> {
-  const { rows } = await sql`SELECT * FROM blogs ORDER BY createdAt DESC`;
+  const { rows } = await sql`SELECT *, coverimage AS "coverImage" FROM blogs ORDER BY createdAt DESC`;
   return rows.map(row => ({
     ...row,
     createdAt: row.createdat?.toISOString() || new Date().toISOString(),
@@ -169,7 +173,7 @@ export async function createBlog(data: Omit<Blog, 'id' | 'createdAt' | 'updatedA
 
   await sql`
     INSERT INTO blogs (id, title, slug, excerpt, content, author, tags, coverImage, published, createdAt, updatedAt)
-    VALUES (${id}, ${data.title}, ${data.slug}, ${data.excerpt}, ${data.content}, ${data.author}, ${data.tags}, ${data.coverImage || null}, ${data.published}, ${now}, ${now})
+    VALUES (${id}, ${data.title}, ${data.slug}, ${data.excerpt}, ${data.content}, ${data.author}, ARRAY(SELECT json_array_elements_text(${JSON.stringify(data.tags ?? [])}::json)), ${data.coverImage || null}, ${data.published}, ${now}, ${now})
   `;
 
   return { ...data, id, createdAt: now, updatedAt: now };
@@ -186,12 +190,12 @@ export async function updateBlog(id: string, data: Partial<Omit<Blog, 'id' | 'cr
       excerpt = COALESCE(${data.excerpt || null}, excerpt),
       content = COALESCE(${data.content || null}, content),
       author = COALESCE(${data.author || null}, author),
-      tags = COALESCE(${data.tags || null}, tags),
-      coverImage = COALESCE(${data.coverImage || null}, coverImage),
+      tags = CASE WHEN ${data.tags != null} THEN ARRAY(SELECT json_array_elements_text(${JSON.stringify(data.tags ?? [])}::json)) ELSE tags END,
+      coverImage = COALESCE(${data.coverImage ?? null}, coverImage),
       published = COALESCE(${data.published !== undefined ? data.published : null}, published),
       updatedAt = ${now}
     WHERE id = ${id}
-    RETURNING *
+    RETURNING *, coverimage AS "coverImage"
   `;
 
   return rows[0] ? {
@@ -207,7 +211,7 @@ export async function deleteBlog(id: string): Promise<boolean> {
 }
 
 export async function getBlogById(id: string): Promise<Blog | null> {
-  const { rows } = await sql`SELECT * FROM blogs WHERE id = ${id} LIMIT 1`;
+  const { rows } = await sql`SELECT *, coverimage AS "coverImage" FROM blogs WHERE id = ${id} LIMIT 1`;
   return rows[0] ? {
     ...rows[0],
     createdAt: rows[0].createdat?.toISOString() || new Date().toISOString(),
@@ -216,7 +220,7 @@ export async function getBlogById(id: string): Promise<Blog | null> {
 }
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
-  const { rows } = await sql`SELECT * FROM blogs WHERE slug = ${slug} AND published = true LIMIT 1`;
+  const { rows } = await sql`SELECT *, coverimage AS "coverImage" FROM blogs WHERE slug = ${slug} AND published = true LIMIT 1`;
   return rows[0] ? {
     ...rows[0],
     createdAt: rows[0].createdat?.toISOString() || new Date().toISOString(),
@@ -255,7 +259,7 @@ export async function createExperience(data: Omit<Experience, 'id' | 'createdAt'
 
   await sql`
     INSERT INTO experiences (id, title, company, location, startDate, endDate, current, description, responsibilities, createdAt, updatedAt)
-    VALUES (${id}, ${data.title}, ${data.company}, ${data.location}, ${data.startDate}, ${data.endDate || null}, ${data.current}, ${data.description}, ${data.responsibilities}, ${now}, ${now})
+    VALUES (${id}, ${data.title}, ${data.company}, ${data.location}, ${data.startDate}, ${data.endDate || null}, ${data.current}, ${data.description}, ARRAY(SELECT json_array_elements_text(${JSON.stringify(data.responsibilities ?? [])}::json)), ${now}, ${now})
   `;
 
   return { ...data, id, createdAt: now, updatedAt: now };
@@ -269,12 +273,12 @@ export async function updateExperience(id: string, data: Partial<Omit<Experience
     SET 
       title = COALESCE(${data.title || null}, title),
       company = COALESCE(${data.company || null}, company),
-      location = COALESCE(${data.location || null}, location),
+      location = COALESCE(${data.location ?? null}, location),
       startDate = COALESCE(${data.startDate || null}, startDate),
-      endDate = COALESCE(${data.endDate || null}, endDate),
+      endDate = CASE WHEN ${data.current === true} THEN NULL ELSE COALESCE(${data.endDate || null}, endDate) END,
       current = COALESCE(${data.current !== undefined ? data.current : null}, current),
       description = COALESCE(${data.description || null}, description),
-      responsibilities = COALESCE(${data.responsibilities || null}, responsibilities),
+      responsibilities = CASE WHEN ${data.responsibilities != null} THEN ARRAY(SELECT json_array_elements_text(${JSON.stringify(data.responsibilities ?? [])}::json)) ELSE responsibilities END,
       updatedAt = ${now}
     WHERE id = ${id}
     RETURNING *

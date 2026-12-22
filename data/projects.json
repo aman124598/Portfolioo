@@ -1,1 +1,93 @@
-[]
+[
+  {
+    "id": "teacherhq",
+    "title": "TeacherHQ",
+    "description": "TeacherHQ grew out of a first-place hackathon project. It verifies teacher check-ins with GPS, generates class notes with Gemini and supports multiple schools.",
+    "technologies": [
+      "Next.js"
+    ],
+    "githubUrl": "https://github.com/aman124598/TeacherHQ",
+    "liveUrl": "https://teacherhq.vercel.app/",
+    "featured": true,
+    "createdAt": "2025-04-10T00:00:00Z",
+    "updatedAt": "2025-04-10T00:00:00Z"
+  },
+  {
+    "id": "soltix",
+    "title": "SolTix",
+    "description": "Verify NFT tickets on Solana, manage resale rules and pay royalties automatically when tickets change hands.",
+    "technologies": [],
+    "githubUrl": "https://github.com/aman124598/SolTix",
+    "liveUrl": "https://soltix.expo.app/",
+    "releaseUrl": "https://github.com/aman124598/SolTix/releases/tag/v1.0.0",
+    "featured": true,
+    "createdAt": "2026-02-11T00:00:00Z",
+    "updatedAt": "2026-02-11T00:00:00Z"
+  },
+  {
+    "id": "reelnotes",
+    "title": "ReelNotes",
+    "description": "Turn Instagram Reels into structured, searchable notes with AI-powered extraction and formatting.",
+    "technologies": [
+      "Python"
+    ],
+    "githubUrl": "https://github.com/aman124598/ReelNotes",
+    "liveUrl": "https://reelnotes.expo.app/",
+    "releaseUrl": "https://github.com/aman124598/ReelNotes/releases/tag/Production",
+    "featured": true,
+    "createdAt": "2026-02-04T00:00:00Z",
+    "updatedAt": "2026-02-04T00:00:00Z"
+  },
+  {
+    "id": "layoff-tracker",
+    "title": "Layoff Tracker",
+    "description": "Track layoffs and changes in workforce size across companies worldwide in real time.",
+    "technologies": [
+      "JavaScript"
+    ],
+    "githubUrl": "https://github.com/aman124598/layoff-tracker",
+    "liveUrl": "https://layoffcount.vercel.app/",
+    "featured": false,
+    "createdAt": "2026-01-30T00:00:00Z",
+    "updatedAt": "2026-01-30T00:00:00Z"
+  },
+  {
+    "id": "toolverse",
+    "title": "Toolverse",
+    "description": "Use more than 123 free tools for PDFs, calculations, developer tasks and AI generation without signing up.",
+    "technologies": [
+      "Java"
+    ],
+    "githubUrl": "https://github.com/aman124598/Toolverse",
+    "liveUrl": "https://tooolverse.vercel.app/",
+    "featured": true,
+    "createdAt": "2026-01-12T00:00:00Z",
+    "updatedAt": "2026-01-12T00:00:00Z"
+  },
+  {
+    "id": "habitx",
+    "title": "HabitX",
+    "description": "Build daily habits, keep streaks going and see how consistently you meet your goals over time.",
+    "technologies": [],
+    "githubUrl": "https://github.com/aman124598/HabitX",
+    "liveUrl": "https://habitx.expo.app/",
+    "releaseUrl": "https://github.com/aman124598/HabitX/releases/tag/Publish",
+    "featured": false,
+    "createdAt": "2025-12-31T00:00:00Z",
+    "updatedAt": "2025-12-31T00:00:00Z"
+  },
+  {
+    "id": "resume-analyzer",
+    "title": "JobFitAI",
+    "description": "Compare a résumé with a job description and get detailed feedback and suggested improvements from Gemini.",
+    "technologies": [
+      "Next.js",
+      "Gemini AI"
+    ],
+    "githubUrl": "https://github.com/aman124598/JobFitAI",
+    "liveUrl": "https://resume-fit-check.vercel.app/",
+    "featured": true,
+    "createdAt": "2025-09-21T00:00:00Z",
+    "updatedAt": "2025-09-21T00:00:00Z"
+  }
+]

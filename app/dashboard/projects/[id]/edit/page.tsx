@@ -10,6 +10,7 @@ interface ProjectFormData {
   imageUrl: string;
   liveUrl: string;
   githubUrl: string;
+  releaseUrl: string;
   featured: boolean;
 }
 
@@ -24,6 +25,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
     imageUrl: '',
     liveUrl: '',
     githubUrl: '',
+    releaseUrl: '',
     featured: false,
   });
 
@@ -38,6 +40,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
           imageUrl: data.imageUrl || '',
           liveUrl: data.liveUrl || '',
           githubUrl: data.githubUrl || '',
+          releaseUrl: data.releaseUrl || '',
           featured: data.featured,
         });
         setFetching(false);
@@ -76,88 +79,100 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
   };
 
   if (fetching) {
-    return <div className="text-white">Loading...</div>;
+    return <div className="">Loading...</div>;
   }
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-white mb-8">Edit Project</h1>
+      <a className="back" href="/dashboard/projects">All projects</a>
+      <h1>Edit Project</h1>
 
-      <form onSubmit={handleSubmit} className="max-w-2xl">
+      <form onSubmit={handleSubmit} className="editor">
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium mb-2">
               Title *
             </label>
             <input
               type="text"
               required
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="field"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium mb-2">
               Description *
             </label>
             <textarea
               required
               rows={4}
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="field"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
-              Technologies (comma-separated) *
+            <label className="block text-sm font-medium mb-2">
+              Technologies (optional, comma-separated)
             </label>
             <input
               type="text"
-              required
-              placeholder="React, TypeScript, Next.js"
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="React, JavaScript, Next.js"
+              className="field"
               value={formData.technologies}
               onChange={(e) => setFormData({ ...formData, technologies: e.target.value })}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium mb-2">
               Image URL
             </label>
             <input
               type="url"
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="field"
               value={formData.imageUrl}
               onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium mb-2">
               Live URL
             </label>
             <input
               type="url"
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="field"
               value={formData.liveUrl}
               onChange={(e) => setFormData({ ...formData, liveUrl: e.target.value })}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium mb-2">
               GitHub URL
             </label>
             <input
               type="url"
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="field"
               value={formData.githubUrl}
               onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-2">
+              Release URL
+            </label>
+            <input
+              type="url"
+              className="field"
+              value={formData.releaseUrl}
+              onChange={(e) => setFormData({ ...formData, releaseUrl: e.target.value })}
             />
           </div>
 
@@ -165,11 +180,11 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
             <input
               type="checkbox"
               id="featured"
-              className="w-4 h-4 text-indigo-600 bg-gray-800 border-gray-700 rounded focus:ring-indigo-500"
+              className="w-4 h-4"
               checked={formData.featured}
               onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
             />
-            <label htmlFor="featured" className="ml-2 text-sm text-gray-300">
+            <label htmlFor="featured" className="ml-2 text-sm">
               Mark as featured project
             </label>
           </div>
@@ -178,14 +193,14 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md disabled:opacity-50"
+              className="action"
             >
               {loading ? 'Updating...' : 'Update Project'}
             </button>
             <button
               type="button"
               onClick={() => router.back()}
-              className="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-md"
+              className="action"
             >
               Cancel
             </button>

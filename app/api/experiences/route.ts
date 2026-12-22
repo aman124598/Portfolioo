@@ -1,3 +1,4 @@
+import { getAuthUser } from '@/lib/auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { getExperiences, createExperience, updateExperience, deleteExperience } from '@/lib/db';
 
@@ -14,6 +15,7 @@ export async function GET() {
 
 // POST new experience
 export async function POST(request: NextRequest) {
+  if (!await getAuthUser()) return NextResponse.json({error:"Unauthorized"}, {status:401});
   try {
     const body = await request.json();
     const newExperience = await createExperience(body);
@@ -26,6 +28,7 @@ export async function POST(request: NextRequest) {
 
 // PUT update experience
 export async function PUT(request: NextRequest) {
+  if (!await getAuthUser()) return NextResponse.json({error:"Unauthorized"}, {status:401});
   try {
     const body = await request.json();
     const experience = await updateExperience(body.id, body);
@@ -43,6 +46,7 @@ export async function PUT(request: NextRequest) {
 
 // DELETE experience
 export async function DELETE(request: NextRequest) {
+  if (!await getAuthUser()) return NextResponse.json({error:"Unauthorized"}, {status:401});
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

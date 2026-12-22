@@ -2,6 +2,11 @@ import { NextResponse } from 'next/server';
 import { getAuthUser } from '@/lib/auth';
 import { getProjects, updateProject, deleteProject } from '@/lib/db';
 
+// The Postgres driver uses fetch. Read the latest admin changes on every request.
+export const fetchCache = "force-no-store"
+
+export const dynamic = "force-dynamic"
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }

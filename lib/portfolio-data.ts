@@ -1,4 +1,5 @@
 import { getProjects as dbGetProjects, getBlogs as dbGetBlogs, getExperiences as dbGetExperiences } from './db';
+import experiences from '../data/experiences.json'
 import type { Project, Blog, Experience } from './db';
 
 export type { Project, Blog, Experience };
@@ -60,7 +61,7 @@ export async function getExperiences(): Promise<Experience[]> {
   try {
     return await dbGetExperiences();
   } catch {
-    return [];
+    return experiences;
   }
 }
 

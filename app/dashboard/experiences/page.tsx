@@ -118,10 +118,10 @@ export default function ExperiencesPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="roles">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Manage Experiences</h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <h1 className="text-3xl font-bold mb-2">Experience</h1>
+        <p className="">
           Add and manage your work experience
         </p>
       </div>
@@ -163,13 +163,12 @@ export default function ExperiencesPage() {
               </div>
 
               <div>
-                <Label htmlFor="location">Location *</Label>
+                <Label htmlFor="location">Location</Label>
                 <Input
                   id="location"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                  placeholder="e.g. Bangalore, India"
-                  required
+                  placeholder="e.g. Bengaluru, India"
                 />
               </div>
 
@@ -262,7 +261,7 @@ export default function ExperiencesPage() {
 
           {experiences.length === 0 ? (
             <Card>
-              <CardContent className="pt-6 text-center text-gray-500">
+              <CardContent className="pt-6 text-center">
                 <Briefcase className="h-12 w-12 mx-auto mb-3 opacity-50" />
                 <p>No experiences yet. Add your first experience!</p>
               </CardContent>
@@ -279,13 +278,13 @@ export default function ExperiencesPage() {
                           <Badge variant="default" className="text-xs">Current</Badge>
                         )}
                       </div>
-                      <p className="text-blue-600 dark:text-blue-400 font-medium">
+                      <p className="company font-medium">
                         {experience.company}
                       </p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                      <p className="text-sm">
                         {experience.location}
                       </p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                      <p className="text-sm mt-1">
                         {formatDate(experience.startDate)} - {experience.endDate ? formatDate(experience.endDate) : "Present"}
                       </p>
                     </div>
@@ -293,14 +292,14 @@ export default function ExperiencesPage() {
                       <Button
                         variant="outline"
                         size="icon"
-                        onClick={() => handleEdit(experience)}
+                        aria-label="Edit role" onClick={() => handleEdit(experience)}
                       >
                         <Pencil className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="outline"
                         size="icon"
-                        onClick={() => handleDelete(experience.id)}
+                        aria-label="Delete role" onClick={() => handleDelete(experience.id)}
                         className="text-red-600 hover:text-red-700 hover:bg-red-50"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -308,14 +307,14 @@ export default function ExperiencesPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                  <p className="text-sm mb-3">
                     {experience.description}
                   </p>
 
                   <div className="space-y-1">
                     {experience.responsibilities.map((resp, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 flex-shrink-0"></span>
+                      <div key={idx} className="flex items-start gap-2 text-sm">
+                        <span className="w-1.5 h-1.5 bullet rounded-full mt-2 flex-shrink-0"></span>
                         <span>{resp}</span>
                       </div>
                     ))}

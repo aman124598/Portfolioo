@@ -303,7 +303,8 @@ export function ParticleNetwork({
       const nowDark = document.documentElement.classList.contains('dark')
       const newColor = nowDark ? darkColor : color
       threeColor.set(newColor)
-      particleLayers[0].points.material.color.set(newColor)
+      const material = particleLayers[0].points.material
+      if (material instanceof THREE.PointsMaterial) material.color.set(newColor)
     })
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
     

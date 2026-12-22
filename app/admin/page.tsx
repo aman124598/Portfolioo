@@ -8,6 +8,6 @@ export default async function AdminHome() {
     redirect('/login');
   }
   
-  redirect('/admin/dashboard');
+  redirect('/dashboard');
 }
 
