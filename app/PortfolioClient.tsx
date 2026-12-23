@@ -18,7 +18,16 @@ export default function Portfolio({experiences, projects}:{experiences:Experienc
         <p>I build web applications and assess their security.{current && <> Currently working {current.company.startsWith("Siemens")?"in cybersecurity ":""}at <strong>{current.company.split(" Technology and Services")[0]}</strong>.</>}</p>
         <div className="actions"><a className="solid" href="#contact">Get in touch <ArrowUpRight size={18}/></a><Links/></div>
       </div>
-      <div className="sculpture" aria-hidden="true"><img src="/knot.svg" alt=""/><i>+</i><i>+</i><i>+</i><i>+</i></div>
+      <div className="sculpture">
+        <a href="/wrapped" aria-label="Play Aman Wrapped 2026" className="hidden-record">
+          <img src="/knot.svg" alt=""/>
+          <span className="record-disc" aria-hidden="true">
+            <span className="record-label">2026</span>
+          </span>
+          <span className="record-title" aria-hidden="true">Aman Wrapped <ArrowUpRight size={18}/></span>
+        </a>
+        <i aria-hidden="true">+</i><i aria-hidden="true">+</i><i aria-hidden="true">+</i><i aria-hidden="true">+</i>
+      </div>
     </section>
     <section id="experience" className="block">
       <h2>Experience<span>.</span></h2>
@@ -46,6 +55,7 @@ export default function Portfolio({experiences, projects}:{experiences:Experienc
       <p><strong>Security</strong> GRC, SIEM, Nessus, Wireshark, Burp Suite, Nmap</p>
       <p><strong>Development</strong> Python, C++, Java, JavaScript, React.js, Next.js, Express.js, FastAPI</p>
       <p><strong>Infrastructure</strong> AWS, Linux, SQL, Supabase, Git</p>
+      <a className="practice" href="https://tryhackme.com/p/stranzerzz"><ShieldCheck size={18}/> TryHackMe &middot; @stranzerzz <ArrowUpRight size={16}/></a>
     </section>
     <Footer/>
   </div></main>
