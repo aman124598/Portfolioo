@@ -4,7 +4,12 @@
     "title": "TeacherHQ",
     "description": "TeacherHQ grew out of a first-place hackathon project. It verifies teacher check-ins with GPS, generates class notes with Gemini and supports multiple schools.",
     "technologies": [
-      "Next.js"
+      "Next.js",
+      "TypeScript",
+      "Firebase Auth",
+      "Firestore",
+      "Gemini API",
+      "Capacitor"
     ],
     "githubUrl": "https://github.com/aman124598/TeacherHQ",
     "liveUrl": "https://teacherhq.vercel.app/",
@@ -16,7 +21,15 @@
     "id": "soltix",
     "title": "SolTix",
     "description": "Verify NFT tickets on Solana, manage resale rules and pay royalties automatically when tickets change hands.",
-    "technologies": [],
+    "technologies": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Solana",
+      "Anchor",
+      "Metaplex",
+      "Supabase"
+    ],
     "githubUrl": "https://github.com/aman124598/SolTix",
     "liveUrl": "https://soltix.expo.app/",
     "releaseUrl": "https://github.com/aman124598/SolTix/releases/tag/v1.0.0",
@@ -29,7 +42,13 @@
     "title": "ReelNotes",
     "description": "Turn Instagram Reels into structured, searchable notes with AI-powered extraction and formatting.",
     "technologies": [
-      "Python"
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Supabase Edge Functions",
+      "Python",
+      "FastAPI",
+      "Groq"
     ],
     "githubUrl": "https://github.com/aman124598/ReelNotes",
     "liveUrl": "https://reelnotes.expo.app/",
@@ -43,7 +62,12 @@
     "title": "Layoff Tracker",
     "description": "Track layoffs and changes in workforce size across companies worldwide in real time.",
     "technologies": [
-      "JavaScript"
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "Neon PostgreSQL"
     ],
     "githubUrl": "https://github.com/aman124598/layoff-tracker",
     "liveUrl": "https://layoffcount.vercel.app/",
@@ -56,7 +80,13 @@
     "title": "Toolverse",
     "description": "Use more than 123 free tools for PDFs, calculations, developer tasks and AI generation without signing up.",
     "technologies": [
-      "Java"
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma",
+      "MySQL",
+      "Gemini API",
+      "Capacitor"
     ],
     "githubUrl": "https://github.com/aman124598/Toolverse",
     "liveUrl": "https://tooolverse.vercel.app/",
@@ -68,7 +98,14 @@
     "id": "habitx",
     "title": "HabitX",
     "description": "Build daily habits, keep streaks going and see how consistently you meet your goals over time.",
-    "technologies": [],
+    "technologies": [
+      "React Native",
+      "Expo Router",
+      "TypeScript",
+      "Clerk",
+      "AsyncStorage",
+      "Expo Notifications"
+    ],
     "githubUrl": "https://github.com/aman124598/HabitX",
     "liveUrl": "https://habitx.expo.app/",
     "releaseUrl": "https://github.com/aman124598/HabitX/releases/tag/Publish",
@@ -82,7 +119,11 @@
     "description": "Compare a résumé with a job description and get detailed feedback and suggested improvements from Gemini.",
     "technologies": [
       "Next.js",
-      "Gemini AI"
+      "TypeScript",
+      "Gemini API",
+      "Chart.js",
+      "pdf-parse",
+      "Mammoth.js"
     ],
     "githubUrl": "https://github.com/aman124598/JobFitAI",
     "liveUrl": "https://resume-fit-check.vercel.app/",
